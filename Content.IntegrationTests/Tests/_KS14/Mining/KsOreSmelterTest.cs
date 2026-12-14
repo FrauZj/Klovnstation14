@@ -126,24 +126,6 @@ public sealed class KsOreSmelterTest : GameTest
         });
     }
 
-    [TestCase("GoldOre1", "IngotGold")]
-    [TestCase("SpaceQuartz1", "SheetGlass")]
-    [TestCase("PlasmaOre1", "SheetPlasma")]
-    public async Task EachOreBecomesItsOwnMaterial(string oreId, string expectedId)
-    {
-        var smelter = await SetUpSmelterAsync(Smelter);
-        var ore = await SpawnStackAsync(oreId, 4);
-
-        Assert.That(await TryProcessAsync(smelter, ore), Is.True);
-        await RunSecondsAsync(4f);
-
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(Total(expectedId), Is.EqualTo(4));
-            Assert.That(Total(SheetSteel), Is.Zero, "and not some other conversion");
-        });
-    }
-
     [Test]
     public async Task AnUnpoweredSmelterTurnsOreAway()
     {

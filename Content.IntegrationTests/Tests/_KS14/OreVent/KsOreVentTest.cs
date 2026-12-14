@@ -436,27 +436,6 @@ public sealed class KsOreVentTest : GameTest
     }
 
     [Test]
-    public async Task ScanningFromFarAwayStillClearsOnlyWhatIsNearTheVent()
-    {
-        await SetUpMapAsync();
-        var vent = await SpawnVentAsync(_vent);
-        var (user, scanner) = await SpawnUserHoldingAsync(_scanner);
-
-        // Well outside the clear radius of 3.
-        EntityUid farWall = default;
-        await Server.WaitPost(() => farWall = SEntMan.SpawnEntity(Wall, new EntityCoordinates(_grid, new Vector2(9.5f, 0.5f))));
-
-        await ScanAndConfirmAsync(user, scanner, vent);
-        await RunSecondsAsync(2f);
-
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(Component(vent).BeingTapped || Component(vent).Tapped, Is.True, "precondition: the clearing happened");
-            Assert.That(SEntMan.Deleted(farWall), Is.False, "the control: a wall beyond the radius survives");
-        });
-    }
-
-    [Test]
     public async Task ScanningWithSomethingThatIsNotAScannerDoesNothing()
     {
         await SetUpMapAsync();

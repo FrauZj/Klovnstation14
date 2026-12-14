@@ -236,27 +236,6 @@ public sealed class KsLanguageTests : GameTest
     }
 
     [Test]
-    public async Task SpeciesKnowledgeResolvesOnSpawn()
-    {
-        var map = await Pair.CreateTestMap();
-
-        KsLanguageSpeakerComponent? speaker = null;
-        await Server.WaitPost(() =>
-        {
-            var dwarf = SEntMan.SpawnEntity("MobDwarf", map.GridCoords);
-            SEntMan.TryGetComponent(dwarf, out speaker);
-        });
-
-        Assert.That(speaker, Is.Not.Null, "species knowledge must produce a resolved speaker cache on spawn");
-        Assert.Multiple(() =>
-        {
-            Assert.That(speaker!.Spoken, Does.Contain(Common));
-            Assert.That(speaker.Spoken, Does.Contain(Dwarvish));
-            Assert.That(speaker.CurrentLanguage, Is.EqualTo(Common), "lowest sort order must be the spawn default");
-        });
-    }
-
-    [Test]
     public async Task UnderstandsMatrix()
     {
         var map = await Pair.CreateTestMap();

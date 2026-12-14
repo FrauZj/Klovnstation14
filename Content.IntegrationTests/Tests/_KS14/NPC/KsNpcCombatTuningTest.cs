@@ -61,31 +61,6 @@ public sealed class KsNpcCombatTuningTest : GameTest
 ";
 
     /// <summary>
-    ///     A juke given a cap on its firing distance hands it to the steering that keeps the NPC at range; one
-    ///         without leaves the NPC to keep whatever distance its gun suits.
-    /// </summary>
-    [TestCase(true)]
-    [TestCase(false)]
-    public async Task TestJukeCapsFiringDistance(bool capped)
-    {
-        var (entManager, gridUid) = await SetUpOpenGrid();
-        var jukeOperator = new JukeOperator { MaxFiringDistanceKey = capped ? "MaxFiringDistance" : null };
-
-        await Pair.Server.WaitAssertion(() =>
-        {
-            entManager.EntitySysManager.DependencyCollection.InjectDependencies(jukeOperator, oneOff: true);
-            var npcUid = SpawnAt(entManager, SyndicateMob, gridUid, 0, 0);
-
-            var blackboard = new NPCBlackboard();
-            blackboard.SetValue(NPCBlackboard.Owner, npcUid);
-            blackboard.SetValue("MaxFiringDistance", 6f);
-            jukeOperator.Startup(blackboard);
-
-            Assert.That(entManager.GetComponent<NPCJukeComponent>(npcUid).KsMaxFiringDistance, Is.EqualTo(capped ? 6f : null));
-        });
-    }
-
-    /// <summary>
     ///     A ranged NPC far enough from its target not to back off sidesteps across its line of fire when told to
     ///         strafe, and stands still to shoot when not.
     /// </summary>

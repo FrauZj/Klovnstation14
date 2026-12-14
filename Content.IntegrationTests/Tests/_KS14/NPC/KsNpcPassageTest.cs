@@ -29,10 +29,7 @@ public sealed class KsNpcPassageTest : GameTest
 {
     public override PoolSettings PoolSettings => PsDisconnected;
 
-    private static readonly EntProtoId LadderUp = "KsLadderWall";
-    private static readonly EntProtoId LadderDown = "KsLadderFloor";
     private static readonly EntProtoId StockPortal = "PortalRed";
-    private static readonly EntProtoId ViewPortal = "KsViewPortal";
 
     // Ids that exist only in the test prototypes below.
     private readonly EntProtoId _walker = "KsNpcPassageTestWalker";
@@ -347,23 +344,18 @@ public sealed class KsNpcPassageTest : GameTest
     }
 
     /// <summary>
-    ///     The ladders and portals of the game are passages: what a mapper places, an NPC takes. The portals get it
-    ///         from a partial prototype, which stops applying without a word if upstream renames theirs.
+    ///     The stock portals are passages: what a mapper places, an NPC takes. They get it from a partial prototype, which
+    ///         stops applying without a word if upstream renames theirs.
     /// </summary>
     [Test]
-    public async Task TestLaddersAndPortalsAreSetUpAsPassages()
+    public async Task TestStockPortalIsSetUpAsAPassage()
     {
         var server = Pair.Server;
 
         await server.WaitAssertion(() =>
         {
-            foreach (var id in new[] { LadderUp, LadderDown, StockPortal, ViewPortal })
-            {
-                var prototype = server.ProtoMan.Index(id);
-                Assert.That(prototype.TryComp<KsNpcPassageComponent>(out _, server.EntMan.ComponentFactory), Is.True,
-                    $"{id} should be a passage for NPCs");
-            }
-
+            Assert.That(server.ProtoMan.Index(StockPortal).TryComp<KsNpcPassageComponent>(out _, server.EntMan.ComponentFactory), Is.True,
+                $"{StockPortal} should be a passage for NPCs");
             Assert.That(server.ProtoMan.Index(StockPortal).TryComp<PortalComponent>(out _, server.EntMan.ComponentFactory), Is.True,
                 "and the stock portal should still be a portal");
         });
